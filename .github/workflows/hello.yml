@@ -15,3 +15,15 @@ jobs:
 
           - name: gretting
             run: echo "Hello from GitHub Actions!"
+          
+          - name: print date 
+            run: date
+
+          - name: print branch
+            run: git branch 
+
+          - name: list files
+            run: ls -la 
+
+          - name: print Running O.S
+            run: . /etc/os-release && echo "$PRETTY_NAME"
