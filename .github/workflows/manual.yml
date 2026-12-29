@@ -16,6 +16,12 @@ on:
 jobs:
     show_env_test:
       runs-on: ubuntu-latest
+
+      environment: ${{inputs.environment }}
+
       steps:
         - name: print specific variable 
           run: echo "Repository- ${{ inputs.environment }}"
+
+        - name: print_env_variables
+          run: echo "App_mode = ${{ vars.APP_MODE }}"
