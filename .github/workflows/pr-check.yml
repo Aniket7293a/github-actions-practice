@@ -1,14 +1,15 @@
-# name: pr-check
+name: pr-check
 
-# on:
-#   pull_request:
-#     types: [opened, synchronize]
-#     branches:
-#       - main
+on:
+  workflow_dispatch:
+  # pull_request:
+  #   types: [opened, synchronize]
+  #   branches:
+  #     - main
 
-# jobs:
-#   check_status: 
-#       runs-on: ubuntu-latest
-#       steps:
-#         - name: check running status
-#           run: echo "PR check running for branch = main"
+jobs:
+  check_status: 
+      runs-on: ubuntu-latest
+      steps:
+        - name: check running status
+          run: echo "PR check running for branch = main"

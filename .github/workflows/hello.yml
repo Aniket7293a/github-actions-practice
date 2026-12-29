@@ -1,29 +1,30 @@
 
-# name: Hello
+name: Hello
 
-# on: 
-#    push:
-#      branches: [main]
+on: 
+  workflow_dispatch:
+  #  push:
+  #    branches: [main]
 
     
-# jobs:
-#     greet:
-#         runs-on: ubuntu-latest
-#         steps:
-#           - name: checkout code 
-#             uses: actions/checkout@v7 
+jobs:
+    greet:
+        runs-on: ubuntu-latest
+        steps:
+          - name: checkout code 
+            uses: actions/checkout@v7 
 
-#           - name: gretting
-#             run: echo "Hello , now this will pass "
+          - name: gretting
+            run: echo "Hello , now this will pass "
           
-#           - name: print date 
-#             run: date
+          - name: print date 
+            run: date
 
-#           - name: print branch
-#             run: git branch 
+          - name: print branch
+            run: git branch 
 
-#           - name: list files
-#             run: ls -la 
+          - name: list files
+            run: ls -la 
 
-#           - name: print Running O.S
-#             run: . /etc/os-release && echo "$PRETTY_NAME"
+          - name: print Running O.S
+            run: . /etc/os-release && echo "$PRETTY_NAME"

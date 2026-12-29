@@ -1,13 +1,13 @@
-# name: cron_schedule
+name: cron_schedule
 
-# on:
-#   workflow_dispatch:
-#   # schedule:
-#   #   - cron: 0 0 * * *
+on:
+  workflow_dispatch:
+  # schedule:
+  #   - cron: 0 0 * * *
 
-# jobs:
-#   schedule_job:
-#     runs-on: ubuntu-latest
-#     steps:
-#       - name: gretting
-#         run: echo "Hello, good morning"
+jobs:
+  schedule_job:
+    runs-on: ubuntu-latest
+    steps:
+      - name: gretting
+        run: echo "Hello, good morning"
