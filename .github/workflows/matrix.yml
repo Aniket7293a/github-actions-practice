@@ -2,7 +2,7 @@
 name: Go_linter
 
 on:
-  workflow_dispatch
+  workflow_dispatch:
 
 jobs:
     code-format:
