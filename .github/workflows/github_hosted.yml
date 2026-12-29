@@ -1,0 +1,23 @@
+name: github_hosted
+
+on:
+  push:
+      branches:
+        - main
+
+jobs:
+  print_info:
+      runs-on: ${{ matrix.os }}
+      strategy:
+        matrix:
+          os: ['ubuntu-latest','windows-latest', 'macos-latest']
+
+      steps:
+        - name: print Os name
+          run: echo "Running on ${{ runner.os }}"
+ 
+        - name: Print runner hostname
+          run: hostname
+        
+        - name: Current user running 
+          run: echo "Triggered by ${{ github.actor }}
