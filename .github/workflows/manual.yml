@@ -1,0 +1,21 @@
+name: manual.yml
+
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: 'Select the environment you want..'
+        required: true
+        default: devops
+        type: environment
+        options:
+         - production
+         - staging
+         - devops 
+
+jobs:
+    show_env_test:
+      runs-on: ubuntu-latest
+      steps:
+        - name: print specific variable 
+          run: echo "Repository- ${{ inputs.environment }}"
