@@ -9,6 +9,7 @@ jobs:
    build:
       runs-on: ${{ matrix.os }}
       strategy:
+        fail-fast: false
         matrix:
           python: ['3.10', '3.11', '3.12']
           os: ['ubuntu-latest', 'windows-latest']
@@ -22,6 +23,12 @@ jobs:
           uses: actions/setup-python@v7
           with:
             python-version: ${{ matrix.python }} 
+      
+
+        - name: Fail the workflow
+          if: ${{ matrix.os == 'windows-latest' && matrix.python-version == '3.10'}}
+          run: exit 1
+
         
         - name: Display python version 
           run: python --version 
