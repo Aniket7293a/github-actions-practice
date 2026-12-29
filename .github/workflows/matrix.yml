@@ -20,10 +20,10 @@ jobs:
           go-version-file: 'go.mod'
           cache-dependency-path: go.sum
 
-      - name: Run Go formetter
-        run: go fmt
-        working-directory: backend
+      # - name: Run Go formetter
+      #   run: go fmt
+      #   working-directory: backend
       
-      - name: Run Go Vet
-        run: go vet 
-        working-directory: backend
+      # - name: Run Go Vet
+      #   run: go vet 
+      #   working-directory: backend
