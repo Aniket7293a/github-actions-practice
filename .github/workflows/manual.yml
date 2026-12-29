@@ -4,14 +4,14 @@ on:
   workflow_dispatch:
     inputs:
       environment:
-        description: 'Select the environment you want..'
+        description: 'Select the environment you want.. '
         required: true
-        default: devops
-        type: environment
+        default: dev
+        type: choice
         options:
          - production
          - staging
-         - devops 
+         - dev
 
 jobs:
     show_env_test:
