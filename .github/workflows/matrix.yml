@@ -1,29 +1,20 @@
-# Goal to install multiple version of go and python and do linting 
 name: matrix
 
 on:
   workflow_dispatch:
 
 jobs:
-    code-format:
+   build:
       runs-on: ubuntu-latest
       strategy:
-        fail-fast: false
-        matrix: 
-          go: ['1.22','1.23', '1.24']
- 
-      steps:
-      - name: setup golang
-        uses: actions/setup-go@v7
-        with:
-          go-version: ${{ matrix.go }}
-          go-version-file: 'go.mod'
-          cache-dependency-path: go.sum
+        matrix:
+          python: ['3.10', '3.11', '3.12']
 
-      # - name: Run Go formetter
-      #   run: go fmt
-      #   working-directory: backend
-      
-      # - name: Run Go Vet
-      #   run: go vet 
-      #   working-directory: backend
+      steps:
+        - name: setup python
+          uses: actions/setup-python@v7
+          with:
+            python-version: ${{ matrix.python }} 
+        
+        - name: Display python version 
+          run: python --version 
