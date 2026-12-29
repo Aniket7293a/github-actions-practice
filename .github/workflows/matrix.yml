@@ -1,14 +1,17 @@
 name: matrix
 
 on:
-  workflow_dispatch:
+  push:
+   branches:
+     - main
 
 jobs:
    build:
-      runs-on: ubuntu-latest
+      runs-on: ${{ matrix.os }}
       strategy:
         matrix:
           python: ['3.10', '3.11', '3.12']
+          os: ['ubuntu-latest', 'windows-latest']
 
       steps:
         - name: setup python
