@@ -1,0 +1,12 @@
+name: cron_schedule
+
+on:
+  schedule:
+    - cron: 0 0 * * *
+
+jobs:
+  schedule_job:
+    runs-on: ubuntu-latest
+    steps:
+      - name: gretting
+        run: echo "Hello, good morning"
