@@ -7,7 +7,7 @@ on:
 
 jobs:
    self-runner:
-      runs-on: self-hosted
+      runs-on: ['self-hosted', 'my-linux-runner']
       steps:
         - name: print hostname
           run: hostname
