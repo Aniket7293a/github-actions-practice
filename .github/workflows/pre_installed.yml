@@ -12,7 +12,7 @@ jobs:
       strategy:
         fail-fast: false
         matrix:
-          tool: ['Docker', 'python', 'Node', 'Git']
+          tool: ['docker', 'python3', 'node', 'git']
       
       steps:
         - name: check version
