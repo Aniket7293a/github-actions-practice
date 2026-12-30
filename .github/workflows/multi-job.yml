@@ -14,12 +14,14 @@ jobs:
 
     test:
       runs-on: ubuntu-latest
+      needs: build
       steps:
         - name: print test job
           run: echo "Running tests"
 
     deploy:
       runs-on: ubuntu-latest
+      needs: test 
       steps:
         - name: print deploy job
           run: echo "Deploying"
