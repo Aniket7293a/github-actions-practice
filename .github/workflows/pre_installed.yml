@@ -1,19 +1,24 @@
 name: pre_installed
 
 on:
-  push:
-    branches:
-      - main
+  workflow_dispatch:
 
 jobs:
   runner-info:
       runs-on: ubuntu-latest
       
-      strategy:
-        fail-fast: false
-        matrix:
-          tool: ['docker', 'python3', 'node', 'git']
+      # strategy:
+      #   fail-fast: false
+      #   matrix:
+      #     tool: ['docker', 'python3', 'node', 'git']
       
       steps:
-        - name: check version
-          run: ${{ matrix.tool }} --version
+        # - name: check version
+        #   run: ${{ matrix.tool }} --version
+
+          - name: check version
+            run: |
+               docker --version
+               python3 --version
+               node --version
+               git --version 
