@@ -1,9 +1,10 @@
 name: github_hosted
 
 on:
-  push:
-      branches:
-        - main
+  workflow_dispatch:
+  # push:
+  #     branches:
+  #       - main
 
 jobs:
   print_info:
