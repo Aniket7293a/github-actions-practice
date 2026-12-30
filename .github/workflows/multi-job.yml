@@ -1,0 +1,25 @@
+name: multi-job
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+    build:
+      runs-on: ubuntu-latest
+      steps:
+        - name: print build job 
+          run: echo "Building the app"
+
+    test:
+      runs-on: ubuntu-latest
+      steps:
+        - name: print test job
+          run: echo "Running tests"
+
+    deploy:
+      runs-on: ubuntu-latest
+      steps:
+        - name: print deploy job
+          run: echo "Deploying"

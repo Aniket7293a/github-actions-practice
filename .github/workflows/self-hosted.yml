@@ -17,7 +17,7 @@ jobs:
           run: pwd 
 
         - name: create file
-          run: touch file.txt
+          run: echo "Hello, Ani" > file.txt
 
         - name: verify file
           run: ls file.txt 
