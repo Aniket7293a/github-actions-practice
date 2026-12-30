@@ -1,0 +1,22 @@
+name: self-hosted
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+   self-runner:
+      runs-on: self-hosted
+      steps:
+        - name: print hostname
+          run: hostname
+
+        - name: print working directory
+          run: pwd 
+
+        - name: create file
+          run: touch file.txt
+
+        - name: verify file
+          run: ls file.txt 
