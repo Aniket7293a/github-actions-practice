@@ -1,0 +1,17 @@
+name: pre_installed
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  runner-info:
+      runs-on: ubuntu-latest
+      strategy:
+        matrix:
+          tool: ['Docker', 'python', 'Node', 'Git']
+      
+      steps:
+        - name: check version
+          run: ${{ matrix.tool }} --version
