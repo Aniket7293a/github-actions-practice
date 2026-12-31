@@ -1,0 +1,31 @@
+name: conditional
+
+on:
+   push:
+    branches:
+      - main
+  
+jobs:
+   check-conditions:
+      runs-on: ubuntu-latest
+      steps:
+        - name: print on main only 
+          if: github.ref == 'refs/heads/main' 
+          run: echo "Branch is main"
+
+        - name: Notify on failure
+          if: failure()
+          run: echo "Previous step failed"
+
+   on-push:
+      runs-on: ubuntu-latest
+      if: github.event_name == 'push'
+      steps:
+        - name: Notify run on push 
+          run: echo "Run only on push"
+
+        - name: A non-zero exit code will not stop this step 
+          continue-on-error: true
+          run: |
+           exit 1
+           echo "last steps!" 
