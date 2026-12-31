@@ -13,7 +13,7 @@ jobs:
       steps:
         - name: setting date 
           id: get_date     #step name for reference 
-          run: echo "today=$(date + '%Y-%m-%d')" > "$GITHUB_OUTPUT"
+          run: echo "today=$(date + '%Y-%m-%d')" >> "$GITHUB_OUTPUT"
           
 
     print_date:
