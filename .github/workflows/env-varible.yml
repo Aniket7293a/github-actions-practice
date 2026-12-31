@@ -5,9 +5,10 @@ env:
   APP_NAME: myapp
 
 on:
-  push:
-    branches:
-      - main
+  workflow_dispatch:
+  # push:
+  #   branches:
+  #     - main
 
 jobs:
   print_env:
