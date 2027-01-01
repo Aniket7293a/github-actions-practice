@@ -34,6 +34,7 @@ jobs:
         - name: print artifact 
           run: |
             ls -R test_report 
-            cat test_report/day44-reports.txt
+            cd test_report
+            cat day44-reports.txt
 
 
