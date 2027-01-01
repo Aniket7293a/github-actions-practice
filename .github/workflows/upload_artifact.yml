@@ -12,8 +12,8 @@ jobs:
       - name: create test report file
         run: |
           mkdir test_report
-          echo "Generated Test Report " > reports/day44-reports.txt
-          echo "I never lose. I either win or learn." >> reports/day44-reports.txt
+          echo "Generated Test Report " > test_report/day44-reports.txt
+          echo "I never lose. I either win or learn." >> test_report/day44-reports.txt
 
       - name: upload artifacts
         uses: actions/upload-artifact@v7 
