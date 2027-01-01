@@ -29,9 +29,9 @@ jobs:
           uses: actions/download-artifact@v8
           with:
             name: day44-Report
-            path: test_report/day-reports.txt
+            path: test_report/day44-reports.txt
 
         - name: print artifact 
-          run: cat test_report/day-reports.txt
+          run: cat test_report/day44-reports.txt
 
 
