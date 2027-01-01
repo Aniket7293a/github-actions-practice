@@ -1,7 +1,8 @@
 name: smart-pipeline
 
 on: 
-  push
+  workflow_dispatch:
+  # push          # Run when push to any branch
 
 jobs:
   lint:
