@@ -57,4 +57,4 @@ main() {
 main
 
 # Uncomment the following line to intentionally fail the script for CI testing
-# exit 1
+exit 1

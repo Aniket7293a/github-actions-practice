@@ -22,3 +22,4 @@ jobs:
 
       - name: run script
         run: ./Scripts/system_info.sh
+   
