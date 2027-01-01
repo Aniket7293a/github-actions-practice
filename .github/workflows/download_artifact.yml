@@ -1,0 +1,37 @@
+name: download_artifact
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+    build_artifact:
+      runs-on: ubuntu-latest
+      steps:
+      - name: create test report file
+        run: |
+          mkdir test_report
+          echo "Generated Test Report " > test_report/day44-reports.txt
+          echo "I never lose. I either win or learn." >> test_report/day44-reports.txt
+
+      - name: upload Artifact 
+        uses: actions/upload-artifact@v7
+        with:
+          name: day44-Report
+          path: test_report/day44-reports.txt
+
+    download_artifact:
+      needs: build_artifact
+      runs-on: ubuntu-latest
+      steps:
+        - name: Download artifact 
+          uses: actions/download-artifact@v8
+          with:
+            name: day44-Report
+            path: test_report/day-reports.txt
+
+        - name: print artifact 
+          run: cat test_report/day-reports.txt
+
+
