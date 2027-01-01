@@ -12,14 +12,14 @@ jobs:
       - name: create test report file
         run: |
           mkdir test_report
-          echo "Generated Test Report " > test_report/day44-reports.txt
-          echo "I never lose. I either win or learn." >> test_report/day44-reports.txt
+          echo "Generated Test Report " > reports.txt
+          echo "I never lose. I either win or learn." >> reports.txt
 
       - name: upload Artifact
         uses: actions/upload-artifact@v7
         with:
-          name: day44-Report
-          path: test_report/day44-reports.txt
+          name: Report_file
+          path: reports.txt
 
   download_artifact:
     needs: build_artifact
@@ -28,9 +28,9 @@ jobs:
       - name: Download artifact
         uses: actions/download-artifact@v4
         with:
-          name: day44-Report
-          path: test_report/day44-reports.txt
+          name: Report_file
+          path: recent-downloaded-report
 
       - name: print artifact
         run: |
-          cat test_report/day44-reports.txt
+          cat recent-downloaded-report/reports.txt
