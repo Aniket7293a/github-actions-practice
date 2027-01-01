@@ -18,7 +18,7 @@ jobs:
           sudo apt-get install -y procps
 
       - name: Give permissions
-        run: chmod +x /Scripts/system_report.sh
+        run: chmod +x Scripts/system_info.sh
 
       - name: run script
-        run: ./Scripts/system_report.sh
+        run: ./Scripts/system_info.sh
