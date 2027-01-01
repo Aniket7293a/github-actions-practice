@@ -32,6 +32,8 @@ jobs:
             path: test_report/day44-reports.txt
 
         - name: print artifact 
-          run: cat test_report/day44-reports.txt
+          run: |
+            ls -R test_report 
+            cat test_report/day44-reports.txt
 
 
