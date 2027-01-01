@@ -1,0 +1,30 @@
+name: cache
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+     - name: code checkout
+       uses: actions/checkout@v7
+
+     - name: Set up Python
+       uses: actions/setup-python@v7
+       with:
+          python-version: '3.12'
+
+     - name: installing dependiences 
+       run: python -m pip install requests
+
+     - name: Cache virtual environment
+       id: cache-venv
+       uses: actions/cache@v6
+       with:
+          path: ~/.cache/pip
+          key: ${{ runner.os }}-pip-${{ hashFiles('requirements.txt') }}
+          restore-keys: |
+                    ${{ runner.os }}-pip-
