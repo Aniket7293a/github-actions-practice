@@ -1,9 +1,10 @@
 name: download_artifact
 
 on:
-  push:
-    branches:
-      - main
+  workflow_dispatch:
+  # push:
+  #   branches:
+  #     - main
 
 jobs:
   build_artifact:
